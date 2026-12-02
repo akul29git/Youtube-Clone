@@ -40,3 +40,10 @@ export const loginLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
 });
+
+export const renewAccessTokenLimiter = rateLimit({
+   windowMs: 60 * 60 * 1000,
+   max: 3,
+   standardHeaders: true,
+   legacyHeaders: false,
+})
