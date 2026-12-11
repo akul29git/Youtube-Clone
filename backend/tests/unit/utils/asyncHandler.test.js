@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
-import asyncHandler from "../../../src/utils/asyncHandler.js";
+import asyncHandler from "#src/utils/asyncHandler.js";
 
 const flushPromises = () => new Promise((resolve) => setImmediate(resolve));
 

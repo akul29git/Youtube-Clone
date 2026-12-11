@@ -4,6 +4,9 @@
   "description": "a project created to learn to create the server",
   "main": "index.js",
   "type": "module",
+  "imports": {
+    "#src/*": "./src/*"
+  },
   "scripts": {
     "lint": "eslint",
     "dev": "nodemon src/index.js",

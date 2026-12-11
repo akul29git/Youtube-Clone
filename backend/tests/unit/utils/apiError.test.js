@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
-import ApiError from "../../../src/utils/apiError.js";
+import ApiError from "#src/utils/apiError.js";
 
 describe("ApiError", () => {
     it("is an instance of Error", () => {

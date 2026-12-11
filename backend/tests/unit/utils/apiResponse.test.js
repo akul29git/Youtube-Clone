@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
-import { ApiResponse } from "../../../src/utils/apiResponse.js";
+import { ApiResponse } from "#src/utils/apiResponse.js";
 
 describe("ApiResponse", () => {
     describe("constructor", () => {

@@ -1,11 +1,11 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
-import { passwordPolicy } from "../../../src/utils/passwordPolicy.js";
+import { passwordPolicy } from "#src/utils/passwordPolicy.js";
 import {
     minPasswordLength,
     maxPasswordLength,
-} from "../../../src/constants.js";
+} from "#src/constants.js";
 
 describe("passwordPolicy", () => {
     describe("required password", () => {
