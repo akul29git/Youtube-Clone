@@ -220,9 +220,63 @@ const renewAccessToken=asyncHandler(async(req,res)=>{
     
 })
 
+const changePassword = asyncHandler(async (req, res) => {
+    const { oldPassword, newPassword } = req.body
+
+    if (
+        [oldPassword, newPassword].some((field) => !field || field.trim() === "")
+    ) {
+        throw new ApiError(400, "Please provide both old and new passwords")
+    }
+
+    const user = await User.findById(req.user._id).select("+password")
+    if (!user) {
+        throw new ApiError(404, "User not found")
+    }
+
+    const isOldPasswordValid = await user.isPasswordCorrect(oldPassword)
+    if (!isOldPasswordValid) {
+        throw new ApiError(401, "Old password is incorrect")
+    }
+
+    const passwordValidationResult = passwordPolicy(newPassword)
+    if (passwordValidationResult.success === false) {
+        throw new ApiError(400, passwordValidationResult.error)
+    }
+
+    user.password = newPassword
+    await user.save()
+
+    const { accessToken, refreshToken } = await generateTokens(user._id)
+
+    const loggedInUser = await User.findById(user._id).select(
+        "-password -refreshtoken"
+    )
+    await loggedInUser.updateOne({ refreshtoken: refreshToken })
+
+    const options = {
+        httpOnly: true,
+        secure: true,
+    }
+
+    return res
+        .status(200)
+        .cookie("accessToken", accessToken, options)
+        .cookie("refreshToken", refreshToken, options)
+        .json(
+            new ApiResponse(
+                "Password changed successfully",
+                { user: loggedInUser, accessToken, refreshToken },
+                true,
+                200
+            )
+        )
+})
+
 export {
     reqisterUser,
     loginUser,
     logoutUser,
-    renewAccessToken
+    renewAccessToken,
+    changePassword
 }
