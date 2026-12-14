@@ -6,8 +6,8 @@ process.env.NODE_ENV = "test";
 process.env.PORT = "0";
 process.env.CORS_ORIGIN = "http://localhost:3000";
 
-// Placeholder only. Unit tests must never connect to a real database.
-process.env.DATABASE_URL = "mongodb://127.0.0.1:27017/opencode-test";
+// Use a pre-pulled local image; tests must never contact a registry.
+process.env.MONGODB_TEST_IMAGE = process.env.MONGODB_TEST_IMAGE || "mongo:latest";
 
 process.env.ACCESS_TOKEN_SECRET = "test-access-token-secret";
 process.env.ACCESS_TOKEN_EXPIRY = "1h";
