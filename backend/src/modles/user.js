@@ -1,6 +1,7 @@
 import mongoose,{ Schema } from 'mongoose'
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
+import { randomUUID } from 'node:crypto'
 
 
 const userSchema=new Schema(
@@ -53,7 +54,7 @@ const userSchema=new Schema(
 userSchema.pre('save' ,async function(){
     if(!this.isModified("password")) return
 
-    this.password = await bcrypt.hash(this.password,10)
+    this.password = await bcrypt.hash(this.password,parseInt(process.env.SALT_ROUNDS))
 })
 
 // instance method to compare password
@@ -80,7 +81,8 @@ userSchema.methods.generateAccessToken=function(){
 userSchema.methods.generateRefreshToken=function(){
      return jwt.sign(
         {
-            _id:this._id
+            _id:this._id,
+            jti:randomUUID()
 
         },process.env.REFRESH_TOKEN_SECRET,
         {

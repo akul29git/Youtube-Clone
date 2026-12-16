@@ -5,16 +5,13 @@ import { User } from "../modles/user.js"
 
 export const verifyUser=asyncHandler(async(req,res,next)=>{
      try{
-        const token=req.cookies?.accessToken || req.header("Authorization")?.replace("Bearer ","")
+        const token=req.cookies?.accessToken
         if(!token){
             return res.status(401).json({
                 response: new ApiResponse("Unauthorized access, please login",null,false,401)
             })
         }
         const decoded=jwt.verify(token,process.env.ACCESS_TOKEN_SECRET)
-        // also check if the refersh token is null or not
-        // if null do not grant access to the user and ask them to login again
-
         const user=await User.findById(decoded._id).select("-password")
         if(!user || !user.refreshtoken){
             return res.status(401).json({
@@ -35,5 +32,6 @@ export const verifyUser=asyncHandler(async(req,res,next)=>{
                 response: new ApiResponse("Invalid token",null,false,401)
             })
         }
+        return next(error)
      }
 })
