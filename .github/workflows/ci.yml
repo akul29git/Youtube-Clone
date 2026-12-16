@@ -1,4 +1,3 @@
-
 name: CI and Promote Dev to Main
 
 on:
@@ -33,12 +32,24 @@ jobs:
             backend/package-lock.json
             frontend/package-lock.json
 
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
       - name: Install backend dependencies
         working-directory: backend
         run: npm ci
 
       - name: Prepare MongoDB test image
-        run: docker pull mongo:latest
+        run: |
+          for i in 1 2 3; do
+            docker pull mongo:latest && exit 0
+            echo "Pull failed (attempt $i), retrying in 20s..."
+            sleep 20
+          done
+          exit 1
 
       - name: Run backend test suite
         working-directory: backend
