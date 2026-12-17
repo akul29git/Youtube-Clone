@@ -186,7 +186,7 @@ const logoutUser=asyncHandler(async(req,res)=>{
 })
 
 const renewAccessToken=asyncHandler(async(req,res)=>{
-    const incomingRefreshToken=req.cookies?.refreshToken
+    const incomingRefreshToken=req.cookies?.refreshToken || req.body?.refreshToken
     if(!incomingRefreshToken){
         throw new ApiError(401,"unauthorized request")
     }
@@ -226,7 +226,10 @@ const renewAccessToken=asyncHandler(async(req,res)=>{
     .json(
         new ApiResponse(
             "new referesh token created",
-            {},
+            {
+                accessToken,
+                refreshToken,
+            },
             true,
             200
         )
