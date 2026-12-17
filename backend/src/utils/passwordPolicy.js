@@ -43,6 +43,10 @@ export const passwordPolicy = (password) => {
         return {error: "password cannot have leading or trailing spaces", success: false};
     }
 
+    if(!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])/.test(password)){
+        return {error: "Password must contain at least one uppercase letter, one lowercase letter, one digit, and one special character", success: false};
+    }
+
     return {error: null, success: true};
 
 }
